@@ -1,0 +1,25 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in \
+            "https://jamanetwork.com/journals/jamasurgery/pages/about" \
+            "https://academic.oup.com/bjs/pages/about" \
+            "https://academic.oup.com/asj/pages/about" \
+            "https://www.sciencedirect.com/journal/surgery/about/aims-and-scope" \
+            "https://www.sciencedirect.com/journal/journal-of-plastic-reconstructive-and-aesthetic-surgery/about/aims-and-scope" \
+            "https://www.sciencedirect.com/journal/journal-of-hand-surgery/about/aims-and-scope" \
+            "https://www.jhandsurg.org/content/aims" \
+            "https://www.surgjournal.com/content/authorinfo" \
+            "https://www.jprasurg.com/content/aims" \
+            "https://www.thieme-connect.com/products/ejournals/journal/10.1055/s-00000023" \
+            "https://journals.lww.com/annalsofsurgery/pages/informationforauthors.aspx" \
+            "https://www.ovid.com/jnls/annalsofsurgery/pages/about-the-journal" \
+            "https://link.springer.com/journal/464/aims-and-scope" \
+            "https://lp.thieme.de/journals/journal-of-reconstructive-microsurgery/0743-684X" ; do
+            code=$(curl -sL -m 30 --compressed -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -H "Accept-Language: en-US,en;q=0.9" -H "Accept: text/html,application/xhtml+xml" -o page.html -w "%{http_code} %{size_download}" "$u")
+            echo "$code scope=$(grep -oi 'aims.\{0,10\}scope\|about the journal' page.html | wc -l) $u"
+          done
