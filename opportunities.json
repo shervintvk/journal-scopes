@@ -1,0 +1,53 @@
+{
+  "updated": "2026-12-31",
+  "sources_ok": {
+    "reddit": 0,
+    "rss": 2,
+    "official": 4
+  },
+  "opportunities": [
+    {
+      "id": "rss_ascendaestheticpartnersannounces20252026fellowshipmatchesath",
+      "title": "Ascend Aesthetic Partners Announces 2025-2026 Fellowship Matches at Hedden, Gunn & Halka in Alabama and Ponte Vedra Plastic Surgery in Florida",
+      "source": "Bing News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36df4f20e44f059b097f62f2645c29&url=https%3a%2f%2fmarkets.financialcontent.com%2fstartribune%2farticle%2faccwirecq-2025-4-15-ascend-aesthetic-partners-announces-2025-2026-fellowship-matches-at-hedden-gunn-and-halka-in-alabama-and-ponte-vedra-plastic-surgery-in-florida&c=12456342269902873957&mkt=en-us",
+      "date": "Tue, 15 Apr 2025"
+    },
+    {
+      "id": "rss_fivegraduatefromstanfordplasticsurgeryfellowshipsclinicalins",
+      "title": "Five Graduate from Stanford Plastic Surgery Fellowships & Clinical Instructorships",
+      "source": "Bing News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36df4f20e44f059b097f62f2645c29&url=https%3a%2f%2fmed.stanford.edu%2fplasticsurgery%2fnews%2fnews25%2ffive-graduate-from-fellowships-2025.html&c=15237460468573388640&mkt=en-us",
+      "date": "Sun, 03 Aug 2025"
+    },
+    {
+      "id": "rss_whatisfellowshiptraininginplasticsurgery",
+      "title": "What Is Fellowship Training in Plastic Surgery?",
+      "source": "Bing News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36df4f20e44f059b097f62f2645c29&url=https%3a%2f%2fhauteliving.com%2fhautemd%2fguides%2fdoctor-selection%2fboard-certification%2fwhat-is-fellowship-training-plastic-surgery&c=8577522683148408573&mkt=en-us",
+      "date": "Mon, 27 Jul 2026"
+    }
+  ],
+  "official_portals": [
+    {
+      "name": "PSF Research Grants",
+      "url": "https://www.thepsf.org/research/grants-program",
+      "status": "ok"
+    },
+    {
+      "name": "PSRC (Plastic Surgery Research Council)",
+      "url": "https://www.ps-rc.org/",
+      "status": "ok"
+    },
+    {
+      "name": "Harvard / BWH Plastic Surgery Research",
+      "url": "https://www.brighamandwomens.org/surgery/plastic-surgery/research",
+      "status": "ok"
+    },
+    {
+      "name": "NYU Plastic Surgery Research",
+      "url": "https://med.nyu.edu/departments-institutes/plastic-surgery/research",
+      "status": "ok"
+    }
+  ]
+}

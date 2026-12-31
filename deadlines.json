@@ -1,0 +1,101 @@
+{
+  "updated": "2027-01-01",
+  "deadlines": [
+    {
+      "id": "aafprs2027",
+      "name": "AAFPRS 2027 Annual Meeting — Abstract",
+      "date": "2027-01-04",
+      "category": "Conference",
+      "location": "Austin, TX (Sep 22–25, 2027)",
+      "url": "https://www.aafprs.org/"
+    },
+    {
+      "id": "aesthetic2027",
+      "name": "The Aesthetic MEET 2027 (ASAPS) — Abstract",
+      "date": "2027-01-06",
+      "category": "Conference",
+      "location": "Miami Beach, FL (Apr 15–18, 2027)",
+      "url": "https://www.theaestheticsociety.org/medical-professionals/meetings/call-abstracts"
+    },
+    {
+      "id": "csps2027",
+      "name": "CSPS Canada 80th Annual Meeting — Abstract",
+      "date": "2027-01-10",
+      "category": "Conference",
+      "location": "Montréal, QC (Jun 1–5, 2027)",
+      "url": "https://plasticsurgery.ca/"
+    },
+    {
+      "id": "sawc2027",
+      "name": "SAWC Spring / WHS 2027 — Abstract",
+      "date": "2027-01-11",
+      "category": "Conference",
+      "location": "Philadelphia, PA (Apr 28–May 2, 2027)",
+      "url": "https://www.sawcspring.com/"
+    },
+    {
+      "id": "nesprs2027",
+      "name": "NESPRS 67th Annual Meeting — Abstract",
+      "date": "2027-01-20",
+      "category": "Conference",
+      "location": "Groton, CT (Jun 4–6, 2027)",
+      "url": "https://nesprs.org/"
+    },
+    {
+      "id": "assh2027",
+      "name": "ASSH 82nd Annual Meeting — Abstract",
+      "date": "2027-01-27",
+      "category": "Conference",
+      "location": "San Antonio, TX (Oct 7–9, 2027)",
+      "url": "https://www.assh.org/annualmeeting"
+    },
+    {
+      "id": "nrmp2027_reg",
+      "name": "NRMP 2027 Match — Standard Registration",
+      "date": "2027-01-29",
+      "category": "Match",
+      "location": "NRMP R3 System",
+      "url": "https://www.nrmp.org/match-calendars/main-residency-applicants/"
+    },
+    {
+      "id": "pstm2027",
+      "name": "Plastic Surgery The Meeting 2027 (ASPS) — Abstract",
+      "date": "2027-02-25",
+      "category": "Conference",
+      "location": "Baltimore, MD (Sep 16–19, 2027)",
+      "url": "https://ww6.aievolution.com/asps/index.cfm?do=cnt.page&pg=1013"
+    },
+    {
+      "id": "isaps2027",
+      "name": "ISAPS Olympiad World Congress 2027 — Abstract",
+      "date": "2027-02-26",
+      "category": "Conference",
+      "location": "London, UK (Sep 1–4, 2027)",
+      "url": "https://www.isaps.org/education/events/olympiad-london-2027/"
+    },
+    {
+      "id": "nrmp2027_rol",
+      "name": "NRMP 2027 Match — Rank Order List Deadline",
+      "date": "2027-03-03",
+      "category": "Match",
+      "location": "NRMP R3 System",
+      "url": "https://www.nrmp.org/match-calendars/main-residency-applicants/"
+    },
+    {
+      "id": "nrmp2027_day",
+      "name": "NRMP 2027 Match Day",
+      "date": "2027-03-19",
+      "category": "Match",
+      "location": "NRMP",
+      "url": "https://www.nrmp.org/match-calendars/main-residency-applicants/"
+    },
+    {
+      "id": "eras2027_end",
+      "name": "ERAS 2027 Season Ends (2028 season opens ~early June)",
+      "date": "2027-05-31",
+      "category": "ERAS",
+      "location": "AAMC MyERAS",
+      "url": "https://students-residents.aamc.org/eras-tools-and-worksheets-residency-applicants/2027-eras-residency-timeline"
+    }
+  ]
+}
