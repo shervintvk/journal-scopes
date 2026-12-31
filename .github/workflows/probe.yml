@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          mkdir out; i=0
           for u in \
             "https://jamanetwork.com/journals/jamasurgery/pages/about" \
             "https://academic.oup.com/bjs/pages/about" \
@@ -15,11 +16,26 @@ jobs:
             "https://www.jhandsurg.org/content/aims" \
             "https://www.surgjournal.com/content/authorinfo" \
             "https://www.jprasurg.com/content/aims" \
-            "https://www.thieme-connect.com/products/ejournals/journal/10.1055/s-00000023" \
-            "https://journals.lww.com/annalsofsurgery/pages/informationforauthors.aspx" \
-            "https://www.ovid.com/jnls/annalsofsurgery/pages/about-the-journal" \
             "https://link.springer.com/journal/464/aims-and-scope" \
-            "https://lp.thieme.de/journals/journal-of-reconstructive-microsurgery/0743-684X" ; do
-            code=$(curl -sL -m 30 --compressed -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -H "Accept-Language: en-US,en;q=0.9" -H "Accept: text/html,application/xhtml+xml" -o page.html -w "%{http_code} %{size_download}" "$u")
-            echo "$code scope=$(grep -oi 'aims.\{0,10\}scope\|about the journal' page.html | wc -l) $u"
+            "https://link.springer.com/journal/11695/aims-and-scope" \
+            "https://www.springer.com/journal/464" \
+            "https://www.bjsacademy.com/" \
+            "https://academic.oup.com/bjs/pages/General_Instructions" ; do
+            i=$((i+1))
+            code=$(curl -sL -m 30 --compressed -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -H "Accept-Language: en-US,en;q=0.9" -H "Accept: text/html,application/xhtml+xml" -o out/$i.html -w "%{http_code} %{size_download}" "$u")
+            echo "$i $code $u"
           done
+          pip -q install curl_cffi >/dev/null 2>&1
+          python3 - <<'EOF'
+          from curl_cffi import requests
+          urls = ["https://jamanetwork.com/journals/jamasurgery/pages/about","https://academic.oup.com/bjs/pages/about","https://academic.oup.com/asj/pages/about","https://www.sciencedirect.com/journal/surgery/about/aims-and-scope","https://www.jhandsurg.org/content/aims","https://link.springer.com/journal/464/aims-and-scope","https://www.surgjournal.com/content/authorinfo","https://www.jprasurg.com/content/aims"]
+          for n,u in enumerate(urls):
+              try:
+                  r = requests.get(u, impersonate="chrome", timeout=30)
+                  open(f"out/c{n}.html","w").write(r.text)
+                  print("cffi", r.status_code, len(r.text), u)
+              except Exception as e:
+                  print("cffi ERR", u, e)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with: { name: pages, path: out }
