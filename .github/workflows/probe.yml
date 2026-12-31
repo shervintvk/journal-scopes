@@ -5,37 +5,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir out; i=0
-          for u in \
-            "https://jamanetwork.com/journals/jamasurgery/pages/about" \
-            "https://academic.oup.com/bjs/pages/about" \
-            "https://academic.oup.com/asj/pages/about" \
-            "https://www.sciencedirect.com/journal/surgery/about/aims-and-scope" \
-            "https://www.sciencedirect.com/journal/journal-of-plastic-reconstructive-and-aesthetic-surgery/about/aims-and-scope" \
-            "https://www.sciencedirect.com/journal/journal-of-hand-surgery/about/aims-and-scope" \
-            "https://www.jhandsurg.org/content/aims" \
-            "https://www.surgjournal.com/content/authorinfo" \
-            "https://www.jprasurg.com/content/aims" \
-            "https://link.springer.com/journal/464/aims-and-scope" \
-            "https://link.springer.com/journal/11695/aims-and-scope" \
-            "https://www.springer.com/journal/464" \
-            "https://www.bjsacademy.com/" \
-            "https://academic.oup.com/bjs/pages/General_Instructions" ; do
-            i=$((i+1))
-            code=$(curl -sL -m 30 --compressed -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -H "Accept-Language: en-US,en;q=0.9" -H "Accept: text/html,application/xhtml+xml" -o out/$i.html -w "%{http_code} %{size_download}" "$u")
-            echo "$i $code $u"
-          done
-          pip -q install curl_cffi >/dev/null 2>&1
+          mkdir out
+          curl -sL -m 60 -o out/wb_bjs.html -w "wb bjs %{http_code} %{size_download}\n" "https://web.archive.org/web/2026id_/https://academic.oup.com/bjs/pages/about"
+          curl -sL -m 60 -o out/wb_asj.html -w "wb asj %{http_code} %{size_download}\n" "https://web.archive.org/web/2026id_/https://academic.oup.com/asj/pages/about"
+          curl -sL -m 60 -o out/wb_jhs.html -w "wb jhs %{http_code} %{size_download}\n" "https://web.archive.org/web/2026id_/https://www.jhandsurg.org/content/aims"
+          curl -sL -m 60 -o out/wb_jama.html -w "wb jama %{http_code} %{size_download}\n" "https://web.archive.org/web/2026id_/https://jamanetwork.com/journals/jamasurgery/pages/about"
+          curl -sL -m 60 -A "Mozilla/5.0" -o out/bjsac.html -w "bjsac %{http_code} %{size_download}\n" "https://www.bjsacademy.com/"
+          pip -q install playwright >/dev/null 2>&1 && python3 -m playwright install --with-deps chromium >/dev/null 2>&1
           python3 - <<'EOF'
-          from curl_cffi import requests
-          urls = ["https://jamanetwork.com/journals/jamasurgery/pages/about","https://academic.oup.com/bjs/pages/about","https://academic.oup.com/asj/pages/about","https://www.sciencedirect.com/journal/surgery/about/aims-and-scope","https://www.jhandsurg.org/content/aims","https://link.springer.com/journal/464/aims-and-scope","https://www.surgjournal.com/content/authorinfo","https://www.jprasurg.com/content/aims"]
-          for n,u in enumerate(urls):
-              try:
-                  r = requests.get(u, impersonate="chrome", timeout=30)
-                  open(f"out/c{n}.html","w").write(r.text)
-                  print("cffi", r.status_code, len(r.text), u)
-              except Exception as e:
-                  print("cffi ERR", u, e)
+          from playwright.sync_api import sync_playwright
+          urls = {"pw_jama":"https://jamanetwork.com/journals/jamasurgery/pages/about","pw_bjs":"https://academic.oup.com/bjs/pages/about","pw_asj":"https://academic.oup.com/asj/pages/about","pw_jhs":"https://www.jhandsurg.org/content/aims","pw_surg":"https://www.sciencedirect.com/journal/surgery/about/aims-and-scope"}
+          with sync_playwright() as p:
+              b = p.chromium.launch(headless=True)
+              pg = b.new_page()
+              for k,u in urls.items():
+                  try:
+                      pg.goto(u, timeout=45000)
+                      pg.wait_for_timeout(12000)
+                      h = pg.content()
+                      open(f"out/{k}.html","w").write(h)
+                      print(k, len(h), pg.title())
+                  except Exception as e:
+                      print(k, "ERR", e)
           EOF
       - uses: actions/upload-artifact@v4
-        with: { name: pages, path: out }
+        with: { name: pages3, path: out }
