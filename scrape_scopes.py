@@ -26,6 +26,52 @@ try:
 except Exception:  # pragma: no cover
     cffi_requests = None
 
+SEP = "─────────────"
+FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+FA_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
+FA_DAYS = ["دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه"]
+
+
+def fa(v):
+    return str(v).translate(FA_DIGITS)
+
+
+def jalali(gy, gm, gd):
+    g_days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    j_days = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29]
+    y = gy - 1600
+    n = 365 * y + (y + 3) // 4 - (y + 99) // 100 + (y + 399) // 400
+    n += sum(g_days[:gm - 1])
+    if gm > 2 and ((gy % 4 == 0 and gy % 100 != 0) or gy % 400 == 0):
+        n += 1
+    n += gd - 1 - 79
+    jy = 979 + 33 * (n // 12053)
+    n %= 12053
+    jy += 4 * (n // 1461)
+    n %= 1461
+    if n >= 366:
+        jy += (n - 1) // 365
+        n = (n - 1) % 365
+    jm = 1
+    for length in j_days:
+        if n < length:
+            break
+        n -= length
+        jm += 1
+    if jm == 13:
+        return jy, 12, 30
+    return jy, jm, n + 1
+
+
+def persian_date(d, weekday=False):
+    jy, jm, jd = jalali(d.year, d.month, d.day)
+    text = f"{fa(jd)} {FA_MONTHS[jm - 1]} {fa(jy)}"
+    return f"{FA_DAYS[d.weekday()]} {text}" if weekday else text
+
+
+def visible_len(text):
+    return len(html.unescape(re.sub(r"<[^>]+>", "", text)).encode("utf-16-le")) // 2
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCOPES = os.path.join(HERE, "scopes.json")
 MAX_CHARS = 1500
@@ -324,13 +370,65 @@ def esc(s):
     return html.escape(str(s or ""), quote=False)
 
 
+def join_alerts(header, entries, footer, bullet=False):
+    messages, current = [], header
+    for entry in entries:
+        if visible_len(current + "\n\n" + entry + "\n\n" + footer) > 3800 and current != header:
+            messages.append(current)
+            current = header + " <i>· ادامه</i>"
+        current += "\n\n" + entry
+    messages.append(current + "\n\n" + footer)
+    return messages
+
+
+def build_alerts(changes, fail_notes, d=None):
+    msgs = []
+    try:
+        date_text = persian_date(dt.date.fromisoformat(d) if d else dt.date.today())
+    except Exception:
+        date_text = str(d or "")
+    footer = f"{SEP}\n<i>📋 برای منو /menu رو بفرست</i>"
+
+    def link(j):
+        return f'🔗 <a href="{html.escape(str(j.get("url") or ""), quote=True)}">صفحه رسمی ژورنال</a>'
+
+    if changes:
+        header = f"<b>🎯 تغییر در Aims &amp; Scope ژورنال‌ها</b>\n<i>📅 {esc(date_text)} · {fa(len(changes))} ژورنال</i>"
+        entries = []
+        for n, (j, old, new) in enumerate(changes, 1):
+            r, a = diff_snippet(old, new, limit=350)
+            part = f"{SEP}\n<b>{fa(n)}. {esc(j['name'])}</b>\n{link(j)}"
+            if r:
+                part += f"\n\n<b>➖ قبل</b>\n<blockquote>{esc(r)}</blockquote>"
+            if a:
+                part += f"\n\n<b>➕ جدید</b>\n<blockquote>{esc(a)}</blockquote>"
+            if not r and not a:
+                part += "\n\n<i>تغییر در فاصله‌گذاری یا قالب متن.</i>"
+            # Keep even a single oversized entry within Telegram's limit.
+            if visible_len(part) > 3200:
+                part = f"{SEP}\n<b>{fa(n)}. {esc(str(j['name'])[:120])}</b>\n{link(j)}"
+                if r:
+                    part += f"\n\n<b>➖ قبل</b>\n<blockquote>{esc(r[:1200])}</blockquote>"
+                if a:
+                    part += f"\n<b>➕ جدید</b>\n<blockquote>{esc(a[:1200])}</blockquote>"
+            entries.append(part)
+        change_footer = ("<i>برای دیدن متن کامل، از منوی اصلی ربات «🎯 Aims &amp; Scope» رو انتخاب کن.</i>\n" + footer)
+        msgs.extend(join_alerts(header, entries, change_footer))
+    if fail_notes:
+        header = (f"<b>⚠️ بررسی هفتگی Aims &amp; Scope</b>\n<i>📅 {esc(date_text)} · {fa(len(fail_notes))} ژورنال</i>\n{SEP}\n"
+                  f"این ژورنال‌ها {fa(FAIL_ALERT_AFTER)} بار پشت سر هم قابل دریافت نبودند. متن قبلی نگه داشته شد.")
+        entries = [f"• <b>{esc(j['name'])}</b> · {link(j)}" for j in fail_notes]
+        msgs.extend(join_alerts(header, entries, footer))
+    return msgs
+
+
 def send_telegram(text):
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat = os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("Telegram secrets not set; message not sent:\n" + text)
         return False
-    data = urllib.parse.urlencode({"chat_id": chat, "text": text[:4000], "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=data)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
@@ -403,23 +501,7 @@ def main():
             json.dump(state, f, ensure_ascii=False, indent=2)
             f.write("\n")
 
-    msgs = []
-    if changes:
-        parts = ["\U0001F3AF <b>تغییر در Aims &amp; Scope ژورنال\u200cها</b>"]
-        for j, old, new in changes:
-            r, a = diff_snippet(old, new)
-            parts.append(
-                f"\n\U0001F4D8 <b>{esc(j['name'])}</b>\n<a href=\"{esc(j['url'])}\">صفحه رسمی</a>"
-                + (f"\n\u2796 قبل: <i>{esc(r)}</i>" if r else "")
-                + (f"\n\u2795 جدید: <i>{esc(a)}</i>" if a else "")
-            )
-        parts.append("\nبرای دیدن متن کامل، در ربات از منوی ژورنال\u200cها گزینه «\U0001F3AF Aims &amp; Scope» را بزن.")
-        msgs.append("\n".join(parts))
-    if fail_notes:
-        parts = ["\u26A0\uFE0F <b>بررسی هفتگی Aims &amp; Scope</b>", "این ژورنال\u200cها ۳ بار پشت سر هم قابل دریافت نبودند (متن قبلی نگه داشته شد):"]
-        for j in fail_notes:
-            parts.append(f"\u2022 {esc(j['name'])} \u2014 <a href=\"{esc(j['url'])}\">صفحه</a>")
-        msgs.append("\n".join(parts))
+    msgs = build_alerts(changes, fail_notes, d)
     for m in msgs:
         if dry:
             print("---- message ----\n" + m)
