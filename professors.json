@@ -10,7 +10,7 @@
       "field": "Neuroplastic surgery: cranioplasty, custom skull implants, computer- & robot-assisted cranial reconstruction",
       "email": "",
       "img_rating": "IMG-friendly",
-      "query": "(\"Gordon CR\"[au] OR \"Gordon C\"[au]) AND (\"Johns Hopkins\"[ad])"
+      "query": "(\"Gordon CR\"[au]) AND (\"Johns Hopkins\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 1,
@@ -21,7 +21,7 @@
       "field": "Peripheral nerve surgery, nerve-sparing & neurotized perforator-flap breast reconstruction",
       "email": "",
       "img_rating": "IMG-friendly",
-      "query": "(\"Rosson GD\"[au] OR \"Rosson G\"[au]) AND (\"Johns Hopkins\"[ad])"
+      "query": "(\"Rosson GD\"[au]) AND (\"Johns Hopkins\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 2,
@@ -32,7 +32,7 @@
       "field": "VCA immunology, organ & graft preservation",
       "email": "",
       "img_rating": "IMG-friendly",
-      "query": "(\"Brandacher G\"[au]) AND (\"Johns Hopkins\"[ad])"
+      "query": "(\"Brandacher Gerald\"[au] OR \"Brandacher G\"[au]) AND (\"Johns Hopkins\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 3,
@@ -43,7 +43,7 @@
       "field": "Hand & upper extremity surgery, microsurgery, facial reanimation, complex reconstruction",
       "email": "",
       "img_rating": "IMG-friendly",
-      "query": "(\"Bakri K\"[au]) AND (\"Mayo Clinic\"[ad])"
+      "query": "(\"Bakri Karim\"[au] OR \"Bakri K\"[au]) AND (\"Mayo Clinic\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 4,
@@ -54,7 +54,7 @@
       "field": "Hand & wrist surgery, peripheral nerve reconstruction, microsurgery, lymphedema",
       "email": "",
       "img_rating": "IMG-friendly",
-      "query": "(\"Moran SL\"[au] OR \"Moran S\"[au]) AND (\"Mayo Clinic\"[ad])"
+      "query": "(\"Moran SL\"[au]) AND (\"Mayo Clinic\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 5,
@@ -65,7 +65,7 @@
       "field": "AI in surgery (LLMs, agentic AI, clinical decision support); lymphedema, migraine & breast outcomes",
       "email": "forte.antonio@mayo.edu",
       "img_rating": "Not evident (FL) / IMG-friendly (MN)",
-      "query": "(\"Forte AJ\"[au] OR \"Forte A\"[au]) AND (\"Mayo Clinic\"[ad])"
+      "query": "(\"Forte AJ\"[au]) AND (\"Mayo Clinic\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 6,
@@ -76,7 +76,7 @@
       "field": "Aesthetic surgery, rhinoplasty, evidence-based aesthetic research",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Rohrich RJ\"[au] OR \"Rohrich R\"[au]) AND (Baylor[ad])"
+      "query": "(\"Rohrich RJ\"[au]) AND (Baylor[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 7,
@@ -87,7 +87,7 @@
       "field": "Breast & reconstructive outcomes; near-infrared perfusion imaging for microsurgery; health literacy & access",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Lee BT\"[au] OR \"Lee B\"[au]) AND (\"Beth Israel Deaconess\" OR Harvard[ad])"
+      "query": "(\"Lee BT\"[au]) AND (\"Beth Israel Deaconess\" OR Harvard[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 8,
@@ -98,7 +98,7 @@
       "field": "Lymphatic surgery, lymphedema prevention (LYMPHA), lymphatic imaging & outcomes",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Singhal D\"[au]) AND (\"Beth Israel Deaconess\" OR Harvard[ad])"
+      "query": "(\"Singhal Dhruv\"[au] OR \"Singhal D\"[au]) AND (\"Beth Israel Deaconess\" OR Harvard[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 9,
@@ -109,7 +109,7 @@
       "field": "Aesthetic surgery outcomes (rhinoplasty, body contouring), nerve rehabilitation, breast reconstruction",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Lin SJ\"[au] OR \"Lin S\"[au]) AND (\"Beth Israel Deaconess\" OR Harvard[ad])"
+      "query": "(\"Lin SJ\"[au]) AND (\"Beth Israel Deaconess\" OR Harvard[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 10,
@@ -120,7 +120,7 @@
       "field": "Patient-reported outcomes (BREAST-Q) in breast reconstruction; quality of life",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Pusic AL\"[au] OR \"Pusic A\"[au]) AND (\"Brigham and Women\" OR Harvard[ad])"
+      "query": "(\"Pusic AL\"[au]) AND (\"Brigham and Women\" OR Harvard[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 11,
@@ -131,7 +131,7 @@
       "field": "Gender-affirming surgery; hormone-mediated skin repair, fibrosis & regeneration; 3D imaging & custom implants",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"O'Brien-Coon D\"[au]) AND (\"Brigham and Women\" OR Harvard[ad])"
+      "query": "(\"O'Brien-Coon Devin\"[au] OR \"O'Brien-Coon D\"[au]) AND (\"Brigham and Women\" OR Harvard[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 12,
@@ -142,7 +142,7 @@
       "field": "AI & computer-assisted surgery, surgical robotics; breast reconstruction & lymphedema outcomes",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Schwarz GS\"[au] OR \"Schwarz G\"[au]) AND (\"Cleveland Clinic\"[ad])"
+      "query": "(\"Schwarz GS\"[au]) AND (\"Cleveland Clinic\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 13,
@@ -153,7 +153,7 @@
       "field": "Supermicrosurgery for lymphedema: lymphaticovenular anastomosis (octopus LVA), ICG lymphography",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Chen WF\"[au] OR \"Chen W\"[au]) AND (\"Cleveland Clinic\"[ad])"
+      "query": "(\"Chen WF\"[au]) AND (\"Cleveland Clinic\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 14,
@@ -164,7 +164,7 @@
       "field": "Peripheral nerve surgery, targeted muscle reinnervation (TMR), hand & upper extremity microsurgery",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Eberlin KR\"[au] OR \"Eberlin K\"[au]) AND (\"Massachusetts General\" OR Harvard[ad])"
+      "query": "(\"Eberlin KR\"[au]) AND (\"Massachusetts General\" OR Harvard[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 15,
@@ -175,7 +175,7 @@
       "field": "Fibrosis & scarring, radiation-induced fibrosis, skeletal stem cells, craniofacial regeneration",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Wan DC\"[au] OR \"Wan D\"[au]) AND (Stanford[ad])"
+      "query": "(\"Wan DC\"[au]) AND (Stanford[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 16,
@@ -186,7 +186,7 @@
       "field": "Lymphedema surgery (VLNT, LVA), supermicrosurgery, breast reconstruction",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Nguyen DH\"[au] OR \"Nguyen D\"[au]) AND (Stanford[ad])"
+      "query": "(\"Nguyen DH\"[au]) AND (Stanford[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 17,
@@ -197,7 +197,7 @@
       "field": "Wound repair & fibrosis, fibroblast heterogeneity, skeletal stem cells, scarless healing",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Longaker MT\"[au] OR \"Longaker M\"[au]) AND (Stanford[ad])"
+      "query": "(\"Longaker MT\"[au]) AND (Stanford[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 18,
@@ -208,7 +208,7 @@
       "field": "Burn reconstruction, aesthetic & reconstructive microsurgery, surgical education & IMG mentorship",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Egro FM\"[au] OR \"Egro F\"[au]) AND (Pittsburgh OR UPMC[ad])"
+      "query": "(\"Egro FM\"[au]) AND (Pittsburgh OR UPMC[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 19,
@@ -219,7 +219,7 @@
       "field": "Adipose-derived stem cells, fat grafting, regenerative medicine",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Rubin JP\"[au] OR \"Rubin J\"[au]) AND (Pittsburgh OR UPMC[ad])"
+      "query": "(\"Rubin JP\"[au]) AND (Pittsburgh OR UPMC[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 20,
@@ -230,7 +230,7 @@
       "field": "Craniofacial outcomes; computer vision/AI for craniofacial diagnosis; 3D imaging",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Goldstein JA\"[au] OR \"Goldstein J\"[au]) AND (Pittsburgh OR UPMC[ad])"
+      "query": "(\"Goldstein JA\"[au]) AND (Pittsburgh OR UPMC[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 21,
@@ -241,7 +241,7 @@
       "field": "Pediatric craniofacial & cleft surgery; bone and suture biology",
       "email": "",
       "img_rating": "Occasionally",
-      "query": "(\"Losee JE\"[au] OR \"Losee J\"[au]) AND (Pittsburgh OR UPMC[ad])"
+      "query": "(\"Losee JE\"[au]) AND (Pittsburgh OR UPMC[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 22,
@@ -252,7 +252,7 @@
       "field": "Genetics & developmental biology of craniofacial anomalies and clefts (zebrafish); craniosynostosis trials",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Liao EC\"[au] OR \"Liao E\"[au]) AND (\"Children's Hospital of Philadelphia\" OR Pennsylvania[ad])"
+      "query": "(\"Liao EC\"[au]) AND (\"Children's Hospital of Philadelphia\" OR Pennsylvania[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 23,
@@ -263,7 +263,7 @@
       "field": "Craniofacial anomalies, airway, distraction osteogenesis devices; cleft & craniofacial outcomes",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Taylor JA\"[au] OR \"Taylor J\"[au]) AND (\"Children's Hospital of Philadelphia\" OR Pennsylvania[ad])"
+      "query": "(\"Taylor JA\"[au]) AND (\"Children's Hospital of Philadelphia\" OR Pennsylvania[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 24,
@@ -274,7 +274,7 @@
       "field": "Face transplantation, vascularized composite allotransplantation (VCA)",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Rodriguez ED\"[au] OR \"Rodriguez E\"[au]) AND (\"New York University\" OR NYU[ad])"
+      "query": "(\"Rodriguez ED\"[au]) AND (\"New York University\" OR NYU[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 25,
@@ -285,7 +285,7 @@
       "field": "Breast reconstruction, microsurgery, surgical education",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Cohen O\"[au]) AND (\"New York University\" OR NYU[ad])"
+      "query": "(\"Cohen Oriana\"[au] OR \"Cohen O\"[au]) AND (\"New York University\" OR NYU[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 26,
@@ -296,7 +296,7 @@
       "field": "Gender-affirming surgery; robotic peritoneal-flap vaginoplasty",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Bluebond-Langner R\"[au]) AND (\"New York University\" OR NYU[ad])"
+      "query": "(\"Bluebond-Langner Rachel\"[au] OR \"Bluebond-Langner R\"[au]) AND (\"New York University\" OR NYU[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 27,
@@ -307,7 +307,7 @@
       "field": "Craniofacial biology, bone regeneration, wound healing, aesthetic & reconstructive surgery",
       "email": "Stephen.Warren@nyulangone.org",
       "img_rating": "Not evident",
-      "query": "(\"Warren SM\"[au] OR \"Warren S\"[au]) AND (\"New York University\" OR NYU[ad])"
+      "query": "(\"Warren SM\"[au]) AND (\"New York University\" OR NYU[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 28,
@@ -318,7 +318,7 @@
       "field": "Targeted muscle reinnervation (TMR), neuroma & amputee pain, abdominal wall reconstruction, mesh suture",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Dumanian GA\"[au] OR \"Dumanian G\"[au]) AND (Northwestern[ad])"
+      "query": "(\"Dumanian GA\"[au]) AND (Northwestern[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 29,
@@ -329,7 +329,7 @@
       "field": "Hand & upper extremity surgery, peripheral nerve & TMR, microsurgery",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Ko JH\"[au] OR \"Ko J\"[au]) AND (Northwestern[ad])"
+      "query": "(\"Ko JH\"[au]) AND (Northwestern[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 30,
@@ -340,7 +340,7 @@
       "field": "Headache & nerve surgery, abdominal core health, surgical education",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Janis JE\"[au] OR \"Janis J\"[au]) AND (\"Ohio State\"[ad])"
+      "query": "(\"Janis JE\"[au]) AND (\"Ohio State\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 31,
@@ -351,7 +351,7 @@
       "field": "Gender-affirming surgery (transfeminine & transmasculine reconstruction)",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Schechter LS\"[au] OR \"Schechter L\"[au]) AND (Rush[ad])"
+      "query": "(\"Schechter LS\"[au]) AND (Rush[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 32,
@@ -362,7 +362,7 @@
       "field": "AI & computer vision for cleft speech assessment; cartilage tissue engineering for microtia; craniofacial PROs",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Pfaff MJ\"[au] OR \"Pfaff M\"[au]) AND (Irvine[ad])"
+      "query": "(\"Pfaff MJ\"[au]) AND (Irvine[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 33,
@@ -373,7 +373,7 @@
       "field": "Bone regeneration (NELL-1), regenerative medicine",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Soo C\"[au]) AND (UCLA OR \"Los Angeles\"[ad])"
+      "query": "(\"Soo Chia\"[au] OR \"Soo C\"[au]) AND (UCLA OR \"Los Angeles\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 34,
@@ -384,7 +384,7 @@
       "field": "Skull regeneration & bone-engineering biomaterials; craniofacial biology",
       "email": "justinelee@mednet.ucla.edu",
       "img_rating": "Not evident",
-      "query": "(\"Lee JC\"[au] OR \"Lee J\"[au]) AND (UCLA OR \"Los Angeles\"[ad])"
+      "query": "(\"Lee JC\"[au]) AND (UCLA OR \"Los Angeles\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 35,
@@ -395,7 +395,7 @@
       "field": "Muscle stem cells, regeneration biology, craniofacial reconstruction",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Pomerantz JH\"[au] OR \"Pomerantz J\"[au]) AND (UCSF OR \"San Francisco\"[ad])"
+      "query": "(\"Pomerantz JH\"[au]) AND (UCSF OR \"San Francisco\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 36,
@@ -406,7 +406,7 @@
       "field": "Breast reconstruction, microsurgery, surgical outcomes & education",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Piper M\"[au]) AND (UCSF OR \"San Francisco\"[ad])"
+      "query": "(\"Piper Merisa\"[au] OR \"Piper M\"[au]) AND (UCSF OR \"San Francisco\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 37,
@@ -417,7 +417,7 @@
       "field": "Heterotopic ossification, stem cell fate, fibrosis, burn reconstruction",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Levi B\"[au]) AND (\"UT Southwestern\" OR \"Texas Southwestern\"[ad])"
+      "query": "(\"Levi Benjamin\"[au] OR \"Levi B\"[au]) AND (\"UT Southwestern\" OR \"Texas Southwestern\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 38,
@@ -428,7 +428,7 @@
       "field": "Laser & light-based devices, facial rejuvenation, body contouring safety",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Kenkel JM\"[au] OR \"Kenkel J\"[au]) AND (\"UT Southwestern\" OR \"Texas Southwestern\"[ad])"
+      "query": "(\"Kenkel JM\"[au]) AND (\"UT Southwestern\" OR \"Texas Southwestern\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 39,
@@ -439,7 +439,7 @@
       "field": "Wound healing, diabetic & pressure ulcers, mechanobiology, implant fibrosis",
       "email": "gurtner@arizona.edu",
       "img_rating": "Not evident",
-      "query": "(\"Gurtner GC\"[au] OR \"Gurtner G\"[au]) AND (Arizona[ad])"
+      "query": "(\"Gurtner GC\"[au]) AND (Arizona[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 40,
@@ -450,7 +450,7 @@
       "field": "Microsurgical lymphedema treatment (LVA, VLNT); cancer reconstruction",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Chang DW\"[au] OR \"Chang D\"[au]) AND (Chicago[ad])"
+      "query": "(\"Chang DW\"[au]) AND (Chicago[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 41,
@@ -461,7 +461,7 @@
       "field": "Hand surgery outcomes, clinical trials, evidence-based medicine; Michigan Hand Outcomes Questionnaire",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Chung KC\"[au] OR \"Chung K\"[au]) AND (Michigan[ad])"
+      "query": "(\"Chung KC\"[au]) AND (Michigan[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 42,
@@ -472,7 +472,7 @@
       "field": "Neuromuscular lab: peripheral nerve interfaces, nerve-controlled robotic prostheses, RPNI",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Cederna PS\"[au] OR \"Cederna P\"[au]) AND (Michigan[ad])"
+      "query": "(\"Cederna PS\"[au]) AND (Michigan[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 43,
@@ -483,7 +483,7 @@
       "field": "Craniofacial bone regeneration, distraction osteogenesis, bone healing after radiation",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Buchman SR\"[au] OR \"Buchman S\"[au]) AND (Michigan[ad])"
+      "query": "(\"Buchman SR\"[au]) AND (Michigan[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 44,
@@ -494,7 +494,7 @@
       "field": "Breast reconstruction; academic division leadership",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Serletti JM\"[au] OR \"Serletti J\"[au]) AND (Pennsylvania OR CHOP[ad])"
+      "query": "(\"Serletti JM\"[au]) AND (Pennsylvania OR CHOP[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 45,
@@ -505,7 +505,7 @@
       "field": "Hand & upper extremity reconstruction, limb salvage, orthoplastic surgery, VCA",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Levin LS\"[au] OR \"Levin L\"[au]) AND (Pennsylvania OR CHOP[ad])"
+      "query": "(\"Levin LS\"[au]) AND (Pennsylvania OR CHOP[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 46,
@@ -516,7 +516,7 @@
       "field": "VCA, tissue engineering, vascular perfusion assessment; oncologic & trauma reconstruction",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Sacks JM\"[au] OR \"Sacks J\"[au]) AND (\"Washington University\"[ad])"
+      "query": "(\"Sacks JM\"[au]) AND (\"Washington University\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 47,
@@ -527,7 +527,7 @@
       "field": "Peripheral nerve surgery: nerve transfers, nerve allografts, nerve regeneration",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Mackinnon SE\"[au] OR \"Mackinnon S\"[au]) AND (\"Washington University\"[ad])"
+      "query": "(\"Mackinnon SE\"[au]) AND (\"Washington University\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 48,
@@ -538,7 +538,7 @@
       "field": "Tissue engineering: auricular cartilage, collagen hydrogels, implant research",
       "email": "jas2037@med.cornell.edu",
       "img_rating": "Not evident",
-      "query": "(\"Spector JA\"[au] OR \"Spector J\"[au]) AND (Cornell OR \"Weill Cornell\"[ad])"
+      "query": "(\"Spector JA\"[au]) AND (Cornell OR \"Weill Cornell\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 49,
@@ -549,7 +549,7 @@
       "field": "Nerve Artificial Intelligence (NerveAI), high-resolution MR neurography, migraine & peripheral nerve surgery",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Gfrerer L\"[au]) AND (Cornell OR \"Weill Cornell\"[ad])"
+      "query": "(\"Gfrerer Lisa\"[au] OR \"Gfrerer L\"[au]) AND (Cornell OR \"Weill Cornell\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 50,
@@ -560,7 +560,7 @@
       "field": "Hand & upper extremity surgery, microsurgery, limb salvage, surgical education",
       "email": "",
       "img_rating": "Not evident",
-      "query": "(\"Prsic A\"[au]) AND (Yale[ad])"
+      "query": "(\"Prsic Adnan\"[au] OR \"Prsic A\"[au]) AND (Yale[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 51,
@@ -571,7 +571,7 @@
       "field": "Face and upper extremity transplantation (VCA)",
       "email": "bohdan.pomahac@yale.edu",
       "img_rating": "Not evident",
-      "query": "(\"Pomahac B\"[au]) AND (Yale[ad])"
+      "query": "(\"Pomahac Bohdan\"[au] OR \"Pomahac B\"[au]) AND (Yale[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 52,
@@ -582,7 +582,7 @@
       "field": "Lymphatic biology: CD4+ T-cell immune mechanisms of lymphedema, fibrosis, obesity & tumor lymphatics",
       "email": "",
       "img_rating": "N/A (No Residency)",
-      "query": "(\"Mehrara BJ\"[au] OR \"Mehrara B\"[au]) AND (\"Memorial Sloan Kettering\" OR \"Sloan-Kettering\"[ad])"
+      "query": "(\"Mehrara BJ\"[au]) AND (\"Memorial Sloan Kettering\" OR \"Sloan-Kettering\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 53,
@@ -593,7 +593,7 @@
       "field": "Breast reconstruction trends & disparities; head & neck patient-reported outcomes; health IT",
       "email": "",
       "img_rating": "N/A (No Residency)",
-      "query": "(\"Matros E\"[au]) AND (\"Memorial Sloan Kettering\" OR \"Sloan-Kettering\"[ad])"
+      "query": "(\"Matros Evan\"[au] OR \"Matros E\"[au]) AND (\"Memorial Sloan Kettering\" OR \"Sloan-Kettering\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 54,
@@ -604,7 +604,7 @@
       "field": "Patient-reported outcomes (BREAST-Q) after microsurgical breast reconstruction; abdominal wall reconstruction; AI/ML surgical complication prediction",
       "email": "",
       "img_rating": "N/A (No Residency)",
-      "query": "(\"Nelson JA\"[au] OR \"Nelson J\"[au]) AND (\"Memorial Sloan Kettering\" OR \"Sloan-Kettering\"[ad])"
+      "query": "(\"Nelson JA\"[au]) AND (\"Memorial Sloan Kettering\" OR \"Sloan-Kettering\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     },
     {
       "id": 55,
@@ -615,7 +615,7 @@
       "field": "Microsurgical cancer reconstruction, breast & head/neck reconstruction outcomes",
       "email": "",
       "img_rating": "N/A (No Residency)",
-      "query": "(\"Disa JJ\"[au] OR \"Disa J\"[au]) AND (\"Memorial Sloan Kettering\" OR \"Sloan-Kettering\"[ad])"
+      "query": "(\"Disa JJ\"[au]) AND (\"Memorial Sloan Kettering\" OR \"Sloan-Kettering\"[ad]) AND (plastic[ad] OR surgery[ad] OR reconstructive[ad] OR \"Surgery, Plastic\"[MeSH])"
     }
   ]
 }
