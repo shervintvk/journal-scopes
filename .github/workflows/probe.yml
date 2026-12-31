@@ -5,28 +5,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir out
-          curl -sL -m 60 -o out/wb_bjs.html -w "wb bjs %{http_code} %{size_download}\n" "https://web.archive.org/web/2026id_/https://academic.oup.com/bjs/pages/about"
-          curl -sL -m 60 -o out/wb_asj.html -w "wb asj %{http_code} %{size_download}\n" "https://web.archive.org/web/2026id_/https://academic.oup.com/asj/pages/about"
-          curl -sL -m 60 -o out/wb_jhs.html -w "wb jhs %{http_code} %{size_download}\n" "https://web.archive.org/web/2026id_/https://www.jhandsurg.org/content/aims"
-          curl -sL -m 60 -o out/wb_jama.html -w "wb jama %{http_code} %{size_download}\n" "https://web.archive.org/web/2026id_/https://jamanetwork.com/journals/jamasurgery/pages/about"
-          curl -sL -m 60 -A "Mozilla/5.0" -o out/bjsac.html -w "bjsac %{http_code} %{size_download}\n" "https://www.bjsacademy.com/"
-          pip -q install playwright >/dev/null 2>&1 && python3 -m playwright install --with-deps chromium >/dev/null 2>&1
+          pip -q install curl_cffi beautifulsoup4 lxml >/dev/null 2>&1
           python3 - <<'EOF'
-          from playwright.sync_api import sync_playwright
-          urls = {"pw_jama":"https://jamanetwork.com/journals/jamasurgery/pages/about","pw_bjs":"https://academic.oup.com/bjs/pages/about","pw_asj":"https://academic.oup.com/asj/pages/about","pw_jhs":"https://www.jhandsurg.org/content/aims","pw_surg":"https://www.sciencedirect.com/journal/surgery/about/aims-and-scope"}
-          with sync_playwright() as p:
-              b = p.chromium.launch(headless=True)
-              pg = b.new_page()
-              for k,u in urls.items():
-                  try:
-                      pg.goto(u, timeout=45000)
-                      pg.wait_for_timeout(12000)
-                      h = pg.content()
-                      open(f"out/{k}.html","w").write(h)
-                      print(k, len(h), pg.title())
-                  except Exception as e:
-                      print(k, "ERR", e)
+          from curl_cffi import requests
+          import urllib.request
+          urls = {
+           "annsurg":"https://www.ovid.com/jnls/annalsofsurgery/pages/about-the-journal",
+           "prs":"https://www.ovid.com/jnls/plasreconsurg/pages/about-the-journal",
+           "prsgo":"https://www.ovid.com/jnls/prsgo/pages/about-the-journal",
+           "aps":"https://www.ovid.com/jnls/annalsplasticsurgery/pages/about-the-journal",
+           "jacs":"https://www.ovid.com/jnls/journalacs/pages/about-the-journal",
+           "jrm":"https://lp.thieme.de/journals/journal-of-reconstructive-microsurgery/0743-684X",
+           "asj":"https://www.theaestheticsociety.org/medical-professionals/publications/aesthetic-surgery-journal",
+           "jpras":"https://www.us.elsevierhealth.com/journal-of-plastic-reconstructive-aesthetic-surgery-1748-6815.html",
+           "bjs":"https://www.bjsacademy.com/page/bjs-journals/bjs",
+           "surgendo":"https://link.springer.com/journal/464/aims-and-scope",
+           "obes":"https://link.springer.com/journal/11695/aims-and-scope",
+           "jamasurg":"https://jamanetwork.com/journals/jamasurgery/pages/for-authors",
+           "jhs":"https://www.jhandsurg.org/content/aims",
+           "surgery":"https://www.sciencedirect.com/journal/surgery/about/aims-and-scope",
+          }
+          for k,u in urls.items():
+              out=[]
+              try:
+                  r = requests.get(u, impersonate="chrome", timeout=60)
+                  out.append(f"cffi {r.status_code} {len(r.text)} aims={'Aims' in r.text or 'aims' in r.text}")
+              except Exception as e:
+                  out.append("cffi ERR "+str(e)[:80])
+              try:
+                  req = urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0 (compatible; journal-scopes/1.0)"})
+                  b = urllib.request.urlopen(req, timeout=60).read().decode("utf-8","ignore")
+                  out.append(f"urllib 200 {len(b)}")
+              except Exception as e:
+                  out.append("urllib ERR "+str(e)[:60])
+              print(k, " | ".join(out), u)
           EOF
-      - uses: actions/upload-artifact@v4
-        with: { name: pages3, path: out }
