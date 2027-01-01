@@ -1,0 +1,546 @@
+{
+  "_comment": "Curated official sources for research positions in plastic surgery / surgery / surgical AI. Only entries verified reachable (HTTP 200 with expected content) are marked verified=true and queried by opportunity_hunter.py. Workday career sites return a Cloudflare bot challenge (HTTP 429, cf-mitigated: challenge) to automated requests, so Workday portals are listed but not queried.",
+  "verified_on": "2027-01-01",
+  "society_boards": [
+    {
+      "name": "ACEPS Job Board",
+      "type": "aceps",
+      "url": "https://aceplasticsurgeons.org/jobs/",
+      "verified": true,
+      "note": "American Council of Educators in Plastic Surgery job board; departments post research fellowships here"
+    },
+    {
+      "name": "PSRC Opportunities Board",
+      "type": "psrc",
+      "url": "https://ps-rc.org/opportunities/",
+      "verified": true,
+      "note": "Plastic Surgery Research Council opportunities board"
+    }
+  ],
+  "institutions": [
+    {
+      "name": "Stanford University School of Medicine",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://med.stanford.edu/plasticsurgery.html",
+          "verified": true
+        },
+        {
+          "url": "https://med.stanford.edu/plasticsurgery/research/research-labs.html",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "oracle",
+        "host": "https://careersearch.stanford.edu",
+        "site": "CX_1",
+        "label": "Stanford Careers",
+        "verified": true
+      }
+    },
+    {
+      "name": "Mayo Clinic",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://surgeryailab.mayoclinic.org/join/",
+          "verified": true,
+          "label": "Mayo Clinic Surgery AI Lab"
+        }
+      ],
+      "jobs_portal": {
+        "type": "oracle",
+        "host": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com",
+        "site": "Mayo-US",
+        "label": "Mayo Clinic Jobs",
+        "public_base": "https://jobs.mayoclinic.org",
+        "verified": true
+      }
+    },
+    {
+      "name": "Northwell Health",
+      "plastic_surgery": true,
+      "department_pages": [],
+      "jobs_portal": {
+        "type": "oracle",
+        "host": "https://eppr.fa.us2.oraclecloud.com",
+        "site": "CX_2",
+        "label": "Northwell Careers",
+        "public_base": "https://jobs.northwell.edu",
+        "verified": true
+      }
+    },
+    {
+      "name": "Tulane University School of Medicine",
+      "plastic_surgery": true,
+      "department_pages": [],
+      "jobs_portal": {
+        "type": "oracle",
+        "host": "https://tulane-ibqejb.fa.ocs.oraclecloud.com",
+        "site": "CX_1",
+        "label": "Tulane Careers",
+        "verified": true
+      }
+    },
+    {
+      "name": "Duke University",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://surgery.duke.edu/divisions/plastic-maxillofacial-and-oral-surgery",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "successfactors",
+        "base": "https://careers.duke.edu",
+        "label": "Duke Careers",
+        "verified": true
+      }
+    },
+    {
+      "name": "University of North Carolina at Chapel Hill",
+      "plastic_surgery": true,
+      "department_pages": [],
+      "jobs_portal": {
+        "type": "peopleadmin",
+        "base": "https://unc.peopleadmin.com",
+        "label": "UNC-Chapel Hill Jobs",
+        "verified": true
+      }
+    },
+    {
+      "name": "University of Virginia",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://med.virginia.edu/plastic-surgery-and-oral-health/research-activities/student-research-fellowships/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "phenom",
+        "base": "https://jobs.virginia.edu",
+        "label": "UVA Jobs",
+        "verified": true
+      }
+    },
+    {
+      "name": "Children's Hospital of Philadelphia",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.chop.edu/general-pediatric-plastic-surgery-research-fellowship",
+          "verified": true
+        },
+        {
+          "url": "https://www.chop.edu/pediatric-fellowships/division-plastic-reconstructive-and-oral-surgery-craniofacial-research-fellowship",
+          "verified": true
+        },
+        {
+          "url": "https://www.chop.edu/pediatric-fellowships/division-plastic-reconstructive-and-oral-surgery/cleft-lip-and-palate-clinical-research-fellowship",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "phenom",
+        "base": "https://careers.chop.edu",
+        "label": "CHOP Careers",
+        "verified": true
+      }
+    },
+    {
+      "name": "Ann & Robert H. Lurie Children's Hospital of Chicago",
+      "plastic_surgery": true,
+      "department_pages": [],
+      "jobs_portal": {
+        "type": "phenom",
+        "base": "https://jobs.luriechildrens.org",
+        "label": "Lurie Children's Careers",
+        "verified": true
+      }
+    },
+    {
+      "name": "UT Southwestern Medical Center",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.utsouthwestern.edu/departments/plastic-surgery/education-training/research-fellowships.html",
+          "verified": true
+        },
+        {
+          "url": "https://www.utsouthwestern.edu/departments/surgery/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "taleo",
+        "host": "https://utsw.taleo.net",
+        "section": "2",
+        "portal": "101430233",
+        "label": "UT Southwestern Careers",
+        "verified": true
+      }
+    },
+    {
+      "name": "Stony Brook Medicine",
+      "plastic_surgery": false,
+      "department_pages": [],
+      "jobs_portal": {
+        "type": "taleo",
+        "host": "https://stonybrooku.taleo.net",
+        "section": "2",
+        "portal": "101430233",
+        "label": "Stony Brook Careers",
+        "verified": true
+      }
+    },
+    {
+      "name": "UCSF",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://hansenlab.netlify.app/fellowship",
+          "verified": true,
+          "label": "UCSF Plastic Surgery Research Fellowship (Hansen Lab)"
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "UC San Diego",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://surgery.ucsd.edu/divisions/plastic-surgery/education/medical-student-education/index.html",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "UC Irvine",
+      "plastic_surgery": true,
+      "department_pages": [],
+      "jobs_portal": null
+    },
+    {
+      "name": "UCLA",
+      "plastic_surgery": true,
+      "department_pages": [],
+      "jobs_portal": null
+    },
+    {
+      "name": "University of Utah",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://medicine.utah.edu/surgery/plastic-surgery/fellowships/research",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Rush University Medical Center",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.rushu.rush.edu/education-training/graduate-medical-education/residency-programs/integrated-plastic-reconstructive-surgery-residency/medical-student-research-opportunities",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "workday",
+        "verified": false,
+        "note": "Workday - bot challenge"
+      }
+    },
+    {
+      "name": "Cleveland Clinic",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://my.clevelandclinic.org/departments/dermatology-plastic-surgery/medical-professionals/plastic-surgery-research-fellowship",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Nemours Children's Health",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.nemours.org/education/research/plastic-surgery.html",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "University of Mississippi Medical Center",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://umc.edu/Research/Centers-and-Institutes/Centers/hand-center/Education-and-Research/research-fellow.html",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Washington University in St. Louis",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://plasticsurgery.wustl.edu/education/",
+          "verified": true
+        },
+        {
+          "url": "https://surgery.wustl.edu/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "workday",
+        "verified": false,
+        "note": "Workday - bot challenge"
+      }
+    },
+    {
+      "name": "Mass General Brigham / Harvard",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://research.massgeneralbrigham.org/en/institutes-centers/department-of-surgery/plastic-surgery",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "workday",
+        "verified": false,
+        "note": "Workday - bot challenge"
+      }
+    },
+    {
+      "name": "NYU Langone Health",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://med.nyu.edu/departments-institutes/plastic-surgery/education/fellowships/research-fellowship",
+          "verified": true
+        },
+        {
+          "url": "https://med.nyu.edu/departments-institutes/surgery/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "University of Pennsylvania",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://departments.med.upenn.edu/academic-departments/department-of-surgery/education-and-training/research/current-research",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "University of Pittsburgh",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.plasticsurgery.pitt.edu/research/research-fellowships",
+          "verified": true
+        },
+        {
+          "url": "https://www.surgery.pitt.edu/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Memorial Sloan Kettering Cancer Center",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.mskcc.org/hcp-education-training/fellowships/plastic-and-reconstructive-surgery-clinical-research-fellowship",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "workday",
+        "verified": false,
+        "note": "Workday - bot challenge"
+      }
+    },
+    {
+      "name": "University of Colorado Anschutz",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://medschool.cuanschutz.edu/surgery/divisions-centers-affiliates/plastic-and-reconstructive/fellowships",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Wake Forest University School of Medicine",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://school.wakehealth.edu/departments/plastic-and-reconstructive-surgery/research",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "UTHealth Houston McGovern Medical School",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://med.uth.edu/surgery/education/residency/plastic-surgery-residency/research/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Northwestern University",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.surgery.northwestern.edu/divisions/plastic/tissue-repair/index.html",
+          "verified": true
+        },
+        {
+          "url": "https://www.surgery.northwestern.edu/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "University of Miami Miller School of Medicine",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://med.miami.edu/departments/surgery/divisions/plastic-surgery",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "workday",
+        "verified": false,
+        "note": "Workday - bot challenge"
+      }
+    },
+    {
+      "name": "Baylor College of Medicine",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.bcm.edu/departments/surgery/divisions/plastic-surgery",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "successfactors",
+        "base": "https://jobs.bcm.edu",
+        "label": "BCM Jobs",
+        "verified": false,
+        "note": "search page renders no job rows"
+      }
+    },
+    {
+      "name": "University of Wisconsin",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.surgery.wisc.edu/divisions/plastic-surgery/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Medical College of Wisconsin",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.mcw.edu/departments/plastic-surgery",
+          "verified": true
+        }
+      ],
+      "jobs_portal": {
+        "type": "workday",
+        "verified": false,
+        "note": "Workday - bot challenge"
+      }
+    },
+    {
+      "name": "Brown University",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://surgery.med.brown.edu/divisions/plastic-surgery",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Columbia University",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.columbiasurgery.org/",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "Ohio State University",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://medicine.osu.edu/departments/surgery",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    },
+    {
+      "name": "University of Chicago",
+      "plastic_surgery": true,
+      "department_pages": [
+        {
+          "url": "https://www.uchicagomedicine.org/conditions-services/plastic-reconstructive-surgery",
+          "verified": true
+        }
+      ],
+      "jobs_portal": null
+    }
+  ],
+  "unreachable_dropped": [
+    "Johns Hopkins (403)",
+    "Michigan (403)",
+    "Mount Sinai dept pages (403)",
+    "UCSF dept sites (403)",
+    "Penn careers (403)",
+    "University at Buffalo (403)",
+    "BIDMC plastics (404)",
+    "Vanderbilt (404)",
+    "Emory dept pages (404)",
+    "Workday tenants (Cloudflare challenge)"
+  ]
+}

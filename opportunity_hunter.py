@@ -26,6 +26,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+import official_sources as official
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OPPS_FILE = os.path.join(HERE, "opportunities.json")
 SEEN_FILE = os.path.join(HERE, "seen_opps.json")
@@ -53,13 +55,7 @@ LINKEDIN_QUERIES = [
     ("plastic", "UK", "plastic surgery research fellow"),
 ]
 
-RSS_FEEDS = [
-    ("Nature Careers", "https://www.nature.com/naturecareers/jobsrss/?Keywords=plastic+surgery"),
-    ("Nature Careers", "https://www.nature.com/naturecareers/jobsrss/?Keywords=surgery+research"),
-    ("Nature Careers", "https://www.nature.com/naturecareers/jobsrss/?Keywords=surgical+AI"),
-    ("Science Careers", "https://jobs.sciencecareers.org/jobsrss/?Keywords=surgery+postdoc"),
-    ("Science Careers", "https://jobs.sciencecareers.org/jobsrss/?Keywords=plastic+surgery"),
-]
+RSS_FEEDS = []  # Nature/Science Careers dropped: they returned almost no surgery research positions
 
 # --- Role & Specialty Rules ---
 RESEARCH_TITLE_RE = re.compile(
@@ -92,14 +88,12 @@ EXCLUDE_TITLE_RE = re.compile(
 
 PLASTIC_RE = re.compile(
     r"\b("
-    r"plastic\s+surg|plastic\s*&\s*reconstructive|reconstructive\s+surg|"
-    r"microsurg|craniofacial|cleft\s+lip|cleft\s+palate|hand\s+surg|"
+    r"plastic\s+surg|plastic\s*&\s*reconstructive|plastic\s+reconstruct|reconstructive\s+surg|"
+    r"microsurg|craniofacial\s+surg|cleft\s+lip|cleft\s+palate|hand\s+surg|"
     r"burn\s+surg|burn\s+center|burn\s+research|wound\s+healing|"
     r"aesthetic\s+surg|cosmetic\s+surg|breast\s+reconstruct|"
     r"facial\s+reanimation|peripheral\s+nerve\s+reconstruct|"
-    r"vascularized\s+composite|composite\s+tissue\s+allotransplant|"
-    r"oral\s+and\s+maxillofacial\s+surg|maxillofacial\s+surg|"
-    r"surgical\s+bioengineering|regenerative\s+medicine.*surg|surg.*regenerative\s+medicine"
+    r"vascularized\s+composite|composite\s+tissue\s+allotransplant"
     r")",
     re.I,
 )
@@ -129,7 +123,7 @@ SURGERY_RE = re.compile(
 CLOSED_RE = re.compile(
     r"(no\s+longer\s+accepting\s+applications|this\s+job\s+has\s+expired|"
     r"position\s+has\s+been\s+filled|job\s+posting\s+is\s+closed|"
-    r"applications\s+are\s+now\s+closed|job\s+is\s+no\s+longer\s+available)",
+    r"applications\s+are\s+now\s+closed|job\s+is\s+no\s+longer\s+available|no\s+longer\s+posted)",
     re.I,
 )
 
@@ -235,20 +229,32 @@ def classify_type(title):
     return "Research Position"
 
 
-def classify_category(title, desc="", dept=""):
+AI_ROLE_RE = re.compile(
+    r"(\bAI\b|artificial\s+intelligence|machine\s+learning|deep\s+learning|computer\s+vision|"
+    r"surgical\s+intelligence|robotic|robotics|data\s+scien|computational|digital\s+twin)",
+    re.I,
+)
+SURG_ANY_RE = re.compile(r"surg", re.I)
+
+
+def classify_category(title, desc="", dept="", plastic_hint=False):
+    """Strict categories.
+    plastic: title/department explicitly plastic/reconstructive surgery (or a plastic-surgery board/page).
+    ai: the role itself is AI/ML/robotics/data science AND it is in a surgical context.
+    general: other surgery research roles.
+    """
     head = f"{title} {dept}"
     full = f"{title} {dept} {desc[:2500]}"
-    if PLASTIC_RE.search(head):
+    plastic = bool(PLASTIC_RE.search(head)) or plastic_hint
+    ai_role = bool(AI_ROLE_RE.search(title))
+    surgical = bool(SURG_ANY_RE.search(full)) or plastic
+    if plastic:
         return "plastic"
-    if AI_SURG_RE.search(head) and (SURGERY_RE.search(full) or "surg" in full.lower()):
+    if ai_role and surgical:
         return "ai"
-    if PLASTIC_RE.search(desc[:2000]):
-        return "plastic"
-    if AI_SURG_RE.search(desc[:2000]) and SURGERY_RE.search(full):
-        return "ai"
-    if SURGERY_RE.search(head):
+    if SURGERY_RE.search(head) or re.search(r"surg", head, re.I):
         return "general"
-    if SURGERY_RE.search(desc[:1500]) and re.search(r"surg", head, re.I):
+    if SURGERY_RE.search(desc[:1500]) and re.search(r"research|fellow|postdoc", title, re.I):
         return "general"
     return ""
 
@@ -535,8 +541,7 @@ def groq_refine(items):
                     continue
                 if not dec.get("keep", True):
                     continue
-                if dec.get("category") in ("plastic", "ai", "general"):
-                    x["category"] = dec["category"]
+                # categories come from strict deterministic rules; Groq only filters and writes notes
                 if isinstance(dec.get("note"), str) and dec["note"].strip():
                     x["note"] = dec["note"].strip()[:80]
                 out.append(x)
@@ -554,7 +559,7 @@ def dedupe_and_sort(items):
         u = x["url"].rstrip("/").lower()
         k = (
             re.sub(r"\W+", "", x["institution"].lower())[:25],
-            re.sub(r"\W+", "", x["title"].lower())[:40],
+            re.sub(r"\W+", "", x["title"].lower()).replace("clevelandclinic", "")[:48],
         )
         if u in seen_urls or k in seen_keys:
             continue
@@ -572,7 +577,137 @@ def dedupe_and_sort(items):
             -(int(x["posted_date"].replace("-", "")) if re.match(r"^\d{4}-\d{2}-\d{2}$", x.get("posted_date", "")) else 0),
         )
     )
-    return out[:30]
+    return out[:48]
+
+
+DEPT_TITLES = [
+    (r"hansenlab", "UCSF Plastic Surgery Research Fellowship (Hansen Lab)"),
+    (r"surgeryailab\.mayoclinic", "Research Fellow - Mayo Clinic Surgery AI Lab"),
+    (r"surgery\.ucsd\.edu", "UC San Diego Plastic Surgery Research Fellowship"),
+    (r"medicine\.utah\.edu", "Research Fellowship in Plastic Surgery - University of Utah"),
+    (r"rushu\.rush\.edu", "Rush Plastic Surgery Research Fellowship"),
+    (r"student-research-fellowships", "UVA Plastic Surgery Research Fellowship"),
+    (r"hand-center/Education-and-Research/research-fellow", "1-Year Clinical Research Assistant in Hand Surgery - University of Mississippi Medical Center"),
+    (r"research\.massgeneralbrigham\.org", "Research Fellowship - Plastic Surgery Research Laboratory, Mass General Brigham"),
+]
+
+
+def _mdy(s):
+    for fmt in ("%m/%d/%Y", "%m/%d/%y"):
+        try:
+            return dt.datetime.strptime(s.strip(), fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def verify_official(c, today):
+    """Verify an official-source candidate and build the output record, or return None."""
+    title = c["title"]
+    text = c.get("_text", "")
+    deadline = ""
+    posted = c.get("posted_date", "")
+    desc = text
+
+    if c.get("board") or c.get("dept_page"):
+        ok, dl, why = official.evaluate_official_openness(c, today)
+        if not ok:
+            return None
+        deadline = dl
+        if c.get("dept_page"):
+            for pat, t in DEPT_TITLES:
+                if re.search(pat, c["url"], re.I):
+                    title = t
+                    break
+        if not re.search(r"research|fellow|postdoc", title, re.I):
+            return None
+    else:
+        if EXCLUDE_TITLE_RE.search(title):
+            return None
+        if not (RESEARCH_TITLE_RE.search(title) or re.search(r"research\s+technician|data\s+scien", title, re.I)):
+            return None
+        st, final, body = official.http(c["url"])
+        if st != 200 or not body:
+            return None
+        if CLOSED_RE.search(body):
+            return None
+        words = [w.lower() for w in re.findall(r"[A-Za-z]{4,}", title)]
+        low = body.lower()
+        if words and sum(1 for w in words[:5] if w in low) < max(1, min(2, len(words))):
+            return None
+        desc = official.page_text(body)
+        if not posted:
+            m = re.search(r"Posting Open Date\s*\|\s*(\d{1,2}/\d{1,2}/\d{4})", desc)
+            if m and _mdy(m.group(1)):
+                posted = _mdy(m.group(1)).isoformat()
+        if not posted:
+            m = re.search(r'"datePosted"\s*:\s*"(\d{4}-\d{2}-\d{2})', body)
+            if m:
+                posted = m.group(1)
+        if not posted and "taleo" in c["url"]:
+            m = re.search(r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s+20\d{2}", desc)
+            if m:
+                try:
+                    posted = dt.datetime.strptime(m.group(0), "%b %d, %Y").date().isoformat()
+                except ValueError:
+                    posted = ""
+        m = re.search(r"Application Deadline\s*\|\s*(\d{1,2}/\d{1,2}/\d{4})", desc)
+        if m and _mdy(m.group(1)):
+            deadline = _mdy(m.group(1)).isoformat()
+        pdate = parse_iso_date(posted)
+        dl_date = parse_iso_date(deadline)
+        if dl_date and dl_date < today:
+            return None
+        if not dl_date:
+            if not pdate or not (-2 <= (today - pdate).days <= MAX_AGE_DAYS):
+                return None
+        dm = re.search(r"Department\s*\|\s*([^|]+?)\s*\|", desc)
+        if dm and not c.get("department"):
+            c["department"] = "Department: " + dm.group(1).strip()[:70]
+
+    dept = c.get("department", "")
+    plain = desc.replace("|", " ")
+    board_text = f"{title} {plain[:2500]}"
+    plastic_hint = bool(c.get("_plastic_page")) or bool(PLASTIC_RE.search(dept))
+    if c.get("board"):
+        plastic_hint = bool(re.search(r"plastic\s+surg|plastic\s+and\s+reconstructive|plastic\s*&\s*reconstructive|plastic\s+reconstruct", board_text, re.I)) or bool(re.search(r"plastic", title, re.I))
+        if "aceps" in c.get("source", "").lower() and re.search(r"research\s+fellow", title, re.I):
+            plastic_hint = True
+    cat = classify_category(title, plain[:3000], dept, plastic_hint=plastic_hint)
+    if not cat:
+        return None
+    if c.get("portal") and not (re.search(r"surg", f"{title} {dept}", re.I) or PLASTIC_RE.search(f"{title} {dept}")):
+        return None
+
+    note = official.eligibility_note(plain) if (c.get("board") or c.get("dept_page")) else ""
+    if c.get("board") and not posted:
+        start = official.start_date_from_text(plain, c.get("_avail", ""))
+        if start:
+            note = (("Starts " + start.isoformat() + ". ") + note).strip()
+    auto_note, dept2, dl2 = extract_note_and_meta(plain, title)
+    if not note:
+        note = auto_note
+    if not dept:
+        dept = dept2
+    location = c.get("location", "") or "United States"
+    is_assist = bool(re.search(r"assistant|technician|coordinator", title, re.I))
+    return {
+        "id": c["id"],
+        "title": title[:140],
+        "institution": (c.get("institution") or "")[:90],
+        "department": dept[:80],
+        "location": location[:70],
+        "country": "US",
+        "posted_date": posted or "",
+        "deadline": deadline,
+        "type": classify_type(title) if not (c.get("dept_page") and not is_assist) else "Research Fellow / Postdoc",
+        "category": cat,
+        "source": c["source"],
+        "url": c["url"],
+        "note": note,
+        "official": True,
+        "_desc_snippet": plain[:700],
+    }
 
 
 def main():
@@ -580,11 +715,23 @@ def main():
     today = now.date()
     print(f"Running opportunity hunter for {today.isoformat()} (Tehran)...")
 
-    li_cands, li_ok = fetch_linkedin(today)
-    rss_cands, rss_ok = fetch_rss_jobs(today)
-    print(f"Discovered {len(li_cands)} LinkedIn candidates ({li_ok}/{len(LINKEDIN_QUERIES)} queries) + {len(rss_cands)} RSS candidates ({rss_ok}/{len(RSS_FEEDS)} feeds)")
+    print("Official sources (society boards, department pages, institutional job portals)...")
+    off_cands, off_stats = official.discover_official(today)
+    official_verified = []
+    seen_off = set()
+    for c in off_cands:
+        key = c["url"].rstrip("/").lower()
+        if key in seen_off:
+            continue
+        seen_off.add(key)
+        v = verify_official(c, today)
+        if v:
+            official_verified.append(v)
+            print(f"  [OK:{v['category']}] {v['posted_date'] or '-'} dl={v['deadline'] or '-'} | {v['title']} @ {v['institution']} | {v['source']}")
 
-    # Quick pre-filter & priority rank before per-page verification
+    li_cands, li_ok = fetch_linkedin(today)
+    print(f"Discovered {len(li_cands)} LinkedIn candidates ({li_ok}/{len(LINKEDIN_QUERIES)} queries)")
+
     PRE_SURG_RE = re.compile(
         r"plastic|reconstruct|microsurg|craniofacial|burn|wound|maxillofacial|"
         r"surg|orthop|neurosurg|otolaryng|urolog|transplant|trauma|bioengineer|"
@@ -593,9 +740,9 @@ def main():
     )
     all_cands = []
     seen_pre = set()
-    for c in li_cands + rss_cands:
+    for c in li_cands:
         t = c["title"]
-        blob = f"{t} {c.get('institution', '')} {c.get('rss_desc', '')[:300]}"
+        blob = f"{t} {c.get('institution', '')}"
         if EXCLUDE_TITLE_RE.search(t) or not RESEARCH_TITLE_RE.search(t):
             continue
         if not PRE_SURG_RE.search(blob):
@@ -613,7 +760,7 @@ def main():
 
     all_cands.sort(key=lambda x: (x["_prio"], -(int(x["posted_date"].replace("-", "")) if re.match(r"^\d{4}-\d{2}-\d{2}$", x.get("posted_date", "")) else 0)))
     print(f"Pre-filtered to {len(all_cands)} surgical/plastic/AI research candidates; verifying live pages...")
-    verified = []
+    verified = list(official_verified)
     for c in all_cands[:32]:
         v = verify_and_enrich(c, today)
         if v:
@@ -631,9 +778,14 @@ def main():
                     continue
                 if x.get("institution", "").startswith("Université"):
                     continue
+                if x.get("source") in ("Nature Careers", "Science Careers"):
+                    continue
+                if x.get("official"):
+                    continue  # official sources are re-checked live every run
                 pdate = parse_iso_date(x.get("posted_date", ""))
                 dl = parse_iso_date(x.get("deadline", ""))
                 if is_fresh(pdate, dl, today):
+                    x["source"] = x.get("source") or "LinkedIn"
                     prev_valid.append(x)
         except Exception:
             pass
@@ -649,7 +801,7 @@ def main():
     payload = {
         "updated": now.isoformat(timespec="minutes"),
         "updated_date": today.isoformat(),
-        "sources_ok": {"linkedin_queries": li_ok, "rss_feeds": rss_ok},
+        "sources_ok": {"linkedin_queries": li_ok, **off_stats},
         "counts": counts,
         "opportunities": final,
     }
