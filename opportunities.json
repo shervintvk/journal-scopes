@@ -1,53 +1,181 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01T15:06+03:30",
+  "updated_date": "2027-01-01",
   "sources_ok": {
-    "reddit": 0,
-    "rss": 2,
-    "official": 4
+    "linkedin_queries": 9,
+    "rss_feeds": 5
+  },
+  "counts": {
+    "total": 11,
+    "plastic": 4,
+    "ai": 3,
+    "general": 4
   },
   "opportunities": [
     {
-      "id": "rss_ascendaestheticpartnersannounces20252026fellowshipmatchesath",
-      "title": "Ascend Aesthetic Partners Announces 2025-2026 Fellowship Matches at Hedden, Gunn & Halka in Alabama and Ponte Vedra Plastic Surgery in Florida",
-      "source": "Bing News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36df4f20e44f059b097f62f2645c29&url=https%3a%2f%2fmarkets.financialcontent.com%2fstartribune%2farticle%2faccwirecq-2025-4-15-ascend-aesthetic-partners-announces-2025-2026-fellowship-matches-at-hedden-gunn-and-halka-in-alabama-and-ponte-vedra-plastic-surgery-in-florida&c=12456342269902873957&mkt=en-us",
-      "date": "Tue, 15 Apr 2025"
+      "id": "li_4502700617",
+      "title": "Clinical Research Coordinator Associate, Plastic & Reconstructive Surgery (Hybrid Opportunity)",
+      "institution": "Stanford University School of Medicine",
+      "department": "",
+      "location": "Stanford, CA",
+      "country": "US",
+      "posted_date": "2026-12-15",
+      "deadline": "",
+      "type": "Clinical Research Coordinator",
+      "category": "plastic",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/clinical-research-coordinator-associate-plastic-reconstructive-surgery-hybrid-opportunity-at-stanford-university-school-of-medicine-4502700617",
+      "note": "Hybrid"
     },
     {
-      "id": "rss_fivegraduatefromstanfordplasticsurgeryfellowshipsclinicalins",
-      "title": "Five Graduate from Stanford Plastic Surgery Fellowships & Clinical Instructorships",
-      "source": "Bing News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36df4f20e44f059b097f62f2645c29&url=https%3a%2f%2fmed.stanford.edu%2fplasticsurgery%2fnews%2fnews25%2ffive-graduate-from-fellowships-2025.html&c=15237460468573388640&mkt=en-us",
-      "date": "Sun, 03 Aug 2025"
+      "id": "li_4497686105",
+      "title": "Research Associate II - Surgical Bioengineering and Regenerative Medicine",
+      "institution": "Moffitt Cancer Center",
+      "department": "",
+      "location": "Land O' Lakes, FL",
+      "country": "US",
+      "posted_date": "2026-12-03",
+      "deadline": "",
+      "type": "Research Associate",
+      "category": "plastic",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/research-associate-ii-surgical-bioengineering-and-regenerative-medicine-at-moffitt-cancer-center-4497686105",
+      "note": ""
     },
     {
-      "id": "rss_whatisfellowshiptraininginplasticsurgery",
-      "title": "What Is Fellowship Training in Plastic Surgery?",
-      "source": "Bing News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36df4f20e44f059b097f62f2645c29&url=https%3a%2f%2fhauteliving.com%2fhautemd%2fguides%2fdoctor-selection%2fboard-certification%2fwhat-is-fellowship-training-plastic-surgery&c=8577522683148408573&mkt=en-us",
-      "date": "Mon, 27 Jul 2026"
-    }
-  ],
-  "official_portals": [
-    {
-      "name": "PSF Research Grants",
-      "url": "https://www.thepsf.org/research/grants-program",
-      "status": "ok"
+      "id": "li_4497666695",
+      "title": "Postdoctoral Fellow – Surgical Bioengineering and Regenerative Medicine",
+      "institution": "Moffitt Cancer Center",
+      "department": "",
+      "location": "Land O' Lakes, FL",
+      "country": "US",
+      "posted_date": "2026-12-02",
+      "deadline": "",
+      "type": "Research Fellow / Postdoc",
+      "category": "plastic",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/postdoctoral-fellow-%E2%80%93-surgical-bioengineering-and-regenerative-medicine-at-moffitt-cancer-center-4497666695",
+      "note": "MD or PhD"
     },
     {
-      "name": "PSRC (Plastic Surgery Research Council)",
-      "url": "https://www.ps-rc.org/",
-      "status": "ok"
+      "id": "li_4490833074",
+      "title": "Post Doctoral Fellow, Transplant & Microsurgery Research, Department of Surgery, School of Medicine",
+      "institution": "Virginia Commonwealth University School of Medicine",
+      "department": "Department of Surgery",
+      "location": "Richmond, VA",
+      "country": "US",
+      "posted_date": "2026-11-17",
+      "deadline": "",
+      "type": "Research Fellow / Postdoc",
+      "category": "plastic",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/post-doctoral-fellow-transplant-microsurgery-research-department-of-surgery-school-of-medicine-at-virginia-commonwealth-university-school-of-medicine-4490833074",
+      "note": "MD eligible"
     },
     {
-      "name": "Harvard / BWH Plastic Surgery Research",
-      "url": "https://www.brighamandwomens.org/surgery/plastic-surgery/research",
-      "status": "ok"
+      "id": "li_4489350485",
+      "title": "Postdoctoral Scientist -Center for Autonomous Robotic Surgery (Robotics Track)",
+      "institution": "Cedars-Sinai",
+      "department": "",
+      "location": "West Hollywood, CA",
+      "country": "US",
+      "posted_date": "2026-12-28",
+      "deadline": "",
+      "type": "Research Fellow / Postdoc",
+      "category": "ai",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/postdoctoral-scientist-center-for-autonomous-robotic-surgery-robotics-track-at-cedars-sinai-4489350485",
+      "note": "MD or PhD"
     },
     {
-      "name": "NYU Plastic Surgery Research",
-      "url": "https://med.nyu.edu/departments-institutes/plastic-surgery/research",
-      "status": "ok"
+      "id": "li_4505215003",
+      "title": "Research Associate - Vascular Surgery",
+      "institution": "Rush University Medical Center",
+      "department": "",
+      "location": "Chicago, IL",
+      "country": "US",
+      "posted_date": "2026-12-24",
+      "deadline": "",
+      "type": "Research Associate",
+      "category": "ai",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/research-associate-vascular-surgery-at-rush-university-medical-center-4505215003",
+      "note": ""
+    },
+    {
+      "id": "li_4453476096",
+      "title": "Research Associate III - Center for Autonomous Robotic Surgery",
+      "institution": "Cedars-Sinai",
+      "department": "",
+      "location": "West Hollywood, CA",
+      "country": "US",
+      "posted_date": "2026-12-13",
+      "deadline": "",
+      "type": "Research Associate",
+      "category": "ai",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/research-associate-iii-center-for-autonomous-robotic-surgery-at-cedars-sinai-4453476096",
+      "note": ""
+    },
+    {
+      "id": "li_4461176654",
+      "title": "Research Associate II - Spinal Outcomes Research Lab - Department of Neurosurgery",
+      "institution": "Cedars-Sinai",
+      "department": "Department of Neurosurgery is",
+      "location": "Los Angeles, CA",
+      "country": "US",
+      "posted_date": "2026-12-22",
+      "deadline": "",
+      "type": "Research Associate",
+      "category": "general",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/research-associate-ii-spinal-outcomes-research-lab-department-of-neurosurgery-at-cedars-sinai-4461176654",
+      "note": ""
+    },
+    {
+      "id": "li_4503243541",
+      "title": "Post Doctoral Scholar - Surgery",
+      "institution": "The Ohio State University Wexner Medical Center",
+      "department": "Department of Surgery",
+      "location": "Columbus, OH",
+      "country": "US",
+      "posted_date": "2026-12-16",
+      "deadline": "",
+      "type": "Research Fellow / Postdoc",
+      "category": "general",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/post-doctoral-scholar-surgery-at-the-ohio-state-university-wexner-medical-center-4503243541",
+      "note": ""
+    },
+    {
+      "id": "li_4501061296",
+      "title": "Research Associate 3, Ortho & Sarcoma Surgical Oncology, FT, 08A-4:30P",
+      "institution": "Baptist Health",
+      "department": "",
+      "location": "Miami, FL",
+      "country": "US",
+      "posted_date": "2026-12-10",
+      "deadline": "",
+      "type": "Research Associate",
+      "category": "general",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/research-associate-3-ortho-sarcoma-surgical-oncology-ft-08a-4-30p-at-baptist-health-4501061296",
+      "note": "MD eligible"
+    },
+    {
+      "id": "li_4497854118",
+      "title": "Senior Clinical Research Coordinator Oral and Maxillofacial Surgery",
+      "institution": "Massachusetts General Hospital",
+      "department": "",
+      "location": "Boston, MA",
+      "country": "US",
+      "posted_date": "2026-12-02",
+      "deadline": "",
+      "type": "Clinical Research Coordinator",
+      "category": "general",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/senior-clinical-research-coordinator-oral-and-maxillofacial-surgery-at-massachusetts-general-hospital-4497854118",
+      "note": ""
     }
   ]
 }

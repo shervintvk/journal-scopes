@@ -1,22 +1,22 @@
-name: Daily research fellowship opportunity hunter
+name: Daily live research opportunities
 on:
   schedule:
-    - cron: "15 6 * * *"   # 09:45 Tehran
+    - cron: "0 5 * * *"   # 08:30 Tehran (05:00 UTC)
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   hunt:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python opportunity_hunter.py
+      - run: python -u opportunity_hunter.py
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - run: |
           git config user.name "news-bot"; git config user.email "news-bot@users.noreply.github.com"
-          git add opportunities.json seen_opps.json && git commit -m "update opportunities" || echo "nothing"
+          git add opportunities.json seen_opps.json && git commit -m "update live research opportunities" || echo "nothing"
           git pull --rebase origin main && git push
