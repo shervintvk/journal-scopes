@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-01T16:08+03:30",
-  "updated_date": "2027-01-01",
+  "updated": "2027-01-02T15:29+03:30",
+  "updated_date": "2027-01-02",
   "sources_ok": {
-    "linkedin_queries": 3,
+    "linkedin_queries": 9,
     "boards_ok": 2,
     "dept_pages_ok": 37,
     "dept_pages_total": 39,
@@ -10,8 +10,8 @@
     "portals_total": 11
   },
   "counts": {
-    "total": 30,
-    "plastic": 17,
+    "total": 31,
+    "plastic": 18,
     "ai": 4,
     "general": 9
   },
@@ -47,6 +47,21 @@
       "url": "https://careersearch.stanford.edu/hcmUI/CandidateExperience/en/sites/CX_1/job/202082",
       "note": "Hybrid",
       "official": true
+    },
+    {
+      "id": "li_4501521993",
+      "title": "Clinical Research Coordinator II - Urogynecology and Reconstructive Surgery",
+      "institution": "Biological Sciences Division at the University of Chicago",
+      "department": "Department of Obstetrics and Gynecology",
+      "location": "Chicago, IL",
+      "country": "US",
+      "posted_date": "2026-12-11",
+      "deadline": "",
+      "type": "Clinical Research Coordinator",
+      "category": "plastic",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/clinical-research-coordinator-ii-urogynecology-and-reconstructive-surgery-at-biological-sciences-division-at-the-university-of-chicago-4501521993",
+      "note": "MD eligible"
     },
     {
       "id": "li_4490833074",
